@@ -1,0 +1,36 @@
+[project]
+name = "tree_viewer"
+version = "0.1.0"
+description = "Browser-based interactive viewer for search trees (MCTS etc)"
+readme = "README.md"
+# 3.10 is quite old now, but setting it as the baseline makes it easier to integrate
+# the viewer with other packages implementing planners that might not have been updated
+# to newer Python versions
+requires-python = ">=3.10"
+dependencies = [
+    "websockets==16.0",
+]
+
+[project.scripts]
+tree-viewer = "tree_viewer.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.16.9",
+]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
